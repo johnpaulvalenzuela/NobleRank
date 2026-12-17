@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment — NobleRank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rajdhani:wght@400;600;700&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="jpg" href="Images/favicon.jpg">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <img src="Images/logo.svg" alt="NobleRank" height="40">
+  <button class="burger" onclick="toggleMenu()">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-steps">
+    <div class="step done"><div class="step-circle">1</div><div class="step-label">Game</div></div>
+    <div class="step-line filled"></div>
+    <div class="step done"><div class="step-circle">2</div><div class="step-label">Ranks</div></div>
+    <div class="step-line filled"></div>
+    <div class="step done"><div class="step-circle">3</div><div class="step-label">Summary</div></div>
+    <div class="step-line filled"></div>
+    <div class="step active"><div class="step-circle">4</div><div class="step-label">Payment</div></div>
+    <div class="step-line"></div>
+    <div class="step inactive"><div class="step-circle">5</div><div class="step-label">Account</div></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<section class="payment-section">
+  <span class="section-tag">Step 4 of 5</span>
+  <h2 class="payment-title">Safe and Secure Payments</h2>
+  <p class="payment-sub">Your transactions are handled safely and verified securely for a smooth and reliable experience.</p>
+
+  <div class="payment-grid">
+
+    <!-- LEFT: PAYMENT OPTIONS -->
+    <div class="payment-left">
+
+      <!-- Payment Setup -->
+      <div class="pay-card">
+        <div class="pay-card-title">Select Payment Setup</div>
+        <div class="setup-grid">
+
+          <label class="setup-option">
+            <input type="radio" name="setup" value="50-50">
+            <div class="setup-inner">
+              <div class="setup-percent">50%</div>
+              <div class="setup-desc">Downpayment</div>
+              <div class="setup-divider"></div>
+              <div class="setup-percent">50%</div>
+              <div class="setup-desc">After Completion</div>
+              <div class="setup-badge">Most Popular</div>
+            </div>
+          </label>
+
+          <label class="setup-option">
+            <input type="radio" name="setup" value="30-70">
+            <div class="setup-inner">
+              <div class="setup-percent">30%</div>
+              <div class="setup-desc">Downpayment</div>
+              <div class="setup-divider"></div>
+              <div class="setup-percent">70%</div>
+              <div class="setup-desc">After Completion</div>
+            </div>
+          </label>
+
+          <label class="setup-option">
+            <input type="radio" name="setup" value="100">
+            <div class="setup-inner">
+              <div class="setup-percent">100%</div>
+              <div class="setup-desc">Upfront</div>
+              <div class="setup-divider"></div>
+              <div class="setup-percent discount-tag">-10%</div>
+              <div class="setup-desc">Discount Applied</div>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="pay-card">
+        <div class="pay-card-title">Select Payment Method</div>
+        <div class="method-grid">
+
+          <label class="method-option">
+            <input type="radio" name="method" value="gcash">
+            <div class="method-inner">
+              <div class="method-logo gcash-logo">G</div>
+              <div class="method-name">GCash</div>
+              <div class="method-sub">Instant Transfer</div>
+            </div>
+          </label>
+
+          <label class="method-option">
+            <input type="radio" name="method" value="maya">
+            <div class="method-inner">
+              <div class="method-logo maya-logo">M</div>
+              <div class="method-name">Maya</div>
+              <div class="method-sub">Instant Transfer</div>
+            </div>
+          </label>
+
+          <label class="method-option">
+            <input type="radio" name="method" value="paymaya">
+            <div class="method-inner">
+              <div class="method-logo paymaya-logo">P</div>
+              <div class="method-name">PayMaya</div>
+              <div class="method-sub">Instant Transfer</div>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Payment Instructions -->
+      <div class="pay-card instruction-card" id="instructions" style="display:none">
+        <div class="pay-card-title">Payment Instructions</div>
+        <div class="instruction-steps">
+          <div class="inst-step"><span class="inst-num">1</span><span id="inst-1">—</span></div>
+          <div class="inst-step"><span class="inst-num">2</span><span id="inst-2">—</span></div>
+          <div class="inst-step"><span class="inst-num">3</span><span id="inst-3">—</span></div>
+        </div>
+        <div class="account-display">
+          <div class="acc-label">Send Payment To</div>
+          <div class="acc-number" id="pay-account">—</div>
+          <div class="acc-name">NobleRank Official</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: ORDER + PAY AMOUNT -->
+    <div class="payment-right">
+
+      <div class="amount-card">
+        <div class="amount-title">Amount to Pay Now</div>
+        <div class="amount-value" id="pay-now">₱0</div>
+        <div class="amount-note" id="pay-note">Select a payment setup</div>
+
+        <div class="amount-divider"></div>
+
+        <div class="amount-row"><span>Order Total</span><span id="pa-total">—</span></div>
+        <div class="amount-row"><span>Payment Setup</span><span id="pa-setup">—</span></div>
+        <div class="amount-row"><span>Due Now</span><span id="pa-due" style="color:#f97316; font-weight:700;">—</span></div>
+        <div class="amount-row" id="remaining-row" style="display:none"><span>After Completion</span><span id="pa-remaining" style="color:#22c55e; font-weight:700;">—</span></div>
+
+        <div class="amount-divider"></div>
+
+        <!-- Terms -->
+        <label class="terms-check">
+          <input type="checkbox" id="terms-cb">
+          <span>I agree to the <a href="#" style="color:#f97316;">Terms & Conditions</a> and understand the risks of sharing account credentials.</span>
+        </label>
+
+        <button class="btn confirm-btn" id="confirm-btn" disabled>Confirm Payment →</button>
+        <button class="btn-outline back-btn" onclick="history.back()">← Back to Summary</button>
+      </div>
+
+      <!-- Security Badge -->
+      <div class="security-card">
+        <div class="security-title">🔒 Your Payment is Protected</div>
+        <p>All transactions are encrypted and handled securely. We never store your payment details.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">NobleRank</div>
+      <p>Professional game boosting services for Mobile Legends, CODM, &amp; Valorant.</p>
+      <div class="footer-socials">
+        <a href="#" aria-label="Facebook">fb</a>
+        <a href="#" aria-label="Instagram">ig</a>
+        <a href="#" aria-label="Discord">dc</a>
+        <a href="#" aria-label="TikTok">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Games</h4>
+      <a href="#">Mobile Legends</a>
+      <a href="#">Call of Duty Mobile</a>
+      <a href="#">Valorant</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📧 support@noblerank.gg</p>
+      <p>💬 Discord: NobleRank</p>
+      <p>📍 Metro Manila, PH</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 <span class="footer-highlight">NobleRank</span>. All rights reserved.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — NobleRank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Chakra+Petch:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0c10; color: #fff; font-family: 'Rajdhani', sans-serif; }
+    .admin-wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1rem; }
+    .admin-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+    .admin-title { font-size: 2rem; font-weight: 700; color: #f97316; }
+    .admin-logout { background: transparent; border: 1px solid #f97316; color: #f97316; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-size: 1rem; }
+    .admin-logout:hover { background: #f97316; color: #fff; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: #13161f; border: 1px solid #1e2230; border-radius: 10px; padding: 1.2rem; }
+    .stat-label { font-size: 0.85rem; color: #888; margin-bottom: 4px; }
+    .stat-value { font-size: 2rem; font-weight: 700; }
+    .stat-value.orange { color: #f97316; }
+    .stat-value.green { color: #22c55e; }
+    .stat-value.blue { color: #3b82f6; }
+    .stat-value.yellow { color: #eab308; }
+    .stat-value.purple { color: #a855f7; }
+    .tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 1px solid #1e2230; flex-wrap: wrap; }
+    .tab { padding: 10px 20px; cursor: pointer; font-size: 1rem; font-weight: 600; color: #888; border-bottom: 2px solid transparent; }
+    .tab.active { color: #f97316; border-bottom: 2px solid #f97316; }
+    .filters { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .filters input, .filters select { background: #13161f; border: 1px solid #1e2230; color: #fff; padding: 8px 12px; border-radius: 6px; font-family: 'Rajdhani', sans-serif; font-size: 0.95rem; flex: 1; min-width: 150px; }
+    .table-wrap { background: #13161f; border: 1px solid #1e2230; border-radius: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { padding: 12px 16px; text-align: left; color: #888; font-weight: 600; border-bottom: 1px solid #1e2230; }
+    td { padding: 12px 16px; border-bottom: 1px solid #1e2230; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #1a1d28; }
+    .badge { font-size: 0.75rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+    .badge.pending { background: #422006; color: #f97316; }
+    .badge.progress { background: #1e3a5f; color: #3b82f6; }
+    .badge.done { background: #14532d; color: #22c55e; }
+    .badge.unread { background: #422006; color: #f97316; }
+    .badge.read { background: #14532d; color: #22c55e; }
+    .badge.active { background: #14532d; color: #22c55e; }
+    .badge.inactive { background: #3f1515; color: #ef4444; }
+    .btn-edit { background: #1e3a5f; color: #3b82f6; border: none; padding: 5px 12px; border-radius: 5px; cursor: pointer; font-family: 'Rajdhani', sans-serif; margin-right: 5px; }
+    .btn-delete { background: #3f1515; color: #ef4444; border: none; padding: 5px 12px; border-radius: 5px; cursor: pointer; font-family: 'Rajdhani', sans-serif; }
+    .btn-edit:hover { background: #2563eb; color: #fff; }
+    .btn-delete:hover { background: #ef4444; color: #fff; }
+    .btn-add { background: #f97316; color: #fff; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+    .btn-add:hover { background: #ea6a00; }
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: #13161f; border: 1px solid #1e2230; border-radius: 12px; padding: 2rem; width: 90%; max-width: 450px; }
+    .modal h3 { color: #f97316; margin-top: 0; margin-bottom: 1rem; }
+    .modal select, .modal input { width: 100%; background: #0a0c10; border: 1px solid #1e2230; color: #fff; padding: 10px; border-radius: 6px; font-family: 'Rajdhani', sans-serif; font-size: 1rem; margin-top: 8px; margin-bottom: 8px; }
+    .modal label { color: #aaa; font-size: 0.9rem; }
+    .modal-btns { display: flex; gap: 1rem; margin-top: 1rem; }
+    .btn-save { background: #f97316; color: #fff; border: none; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 600; flex: 1; }
+    .btn-cancel { background: transparent; border: 1px solid #555; color: #888; padding: 10px 24px; border-radius: 6px; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-size: 1rem; flex: 1; }
+    .login-wrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .login-card { background: #13161f; border: 1px solid #1e2230; border-radius: 12px; padding: 2.5rem; width: 90%; max-width: 380px; text-align: center; }
+    .login-card h2 { color: #f97316; margin-bottom: 1.5rem; }
+    .login-card input { width: 100%; background: #0a0c10; border: 1px solid #1e2230; color: #fff; padding: 12px; border-radius: 6px; font-family: 'Rajdhani', sans-serif; font-size: 1rem; margin-bottom: 1rem; }
+    .btn-login { width: 100%; background: #f97316; color: #fff; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .empty { text-align: center; color: #555; padding: 2rem; }
+    #login-section { display: block; }
+    #admin-section { display: none; }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-section" class="login-wrap">
+  <div class="login-card">
+    <div style="font-size:2rem; font-weight:700; color:#f97316; margin-bottom:0.5rem;">⚔️ NobleRank</div>
+    <h2>Admin Login</h2>
+    <input type="password" id="admin-pass" placeholder="Enter admin password" />
+    <button class="btn-login" onclick="adminLogin()">Login</button>
+    <p id="login-error" style="color:#ef4444; margin-top:1rem; display:none;">Wrong password!</p>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-section">
+  <div class="admin-wrap">
+
+    <div class="admin-header">
+      <div class="admin-title">⚔️ NobleRank Admin</div>
+      <button class="admin-logout" onclick="adminLogout()">Logout</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value orange" id="stat-total">0</div></div>
+      <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value yellow" id="stat-pending">0</div></div>
+      <div class="stat-card"><div class="stat-label">In Progress</div><div class="stat-value blue" id="stat-progress">0</div></div>
+      <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value green" id="stat-done">0</div></div>
+      <div class="stat-card"><div class="stat-label">Messages</div><div class="stat-value orange" id="stat-contacts">0</div></div>
+      <div class="stat-card"><div class="stat-label">Games</div><div class="stat-value purple" id="stat-games">0</div></div>
+      <div class="stat-card"><div class="stat-label">Boosters</div><div class="stat-value green" id="stat-boosters">0</div></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('orders', this)">Orders</div>
+      <div class="tab" onclick="switchTab('contacts', this)">Messages</div>
+      <div class="tab" onclick="switchTab('games', this)">Games</div>
+      <div class="tab" onclick="switchTab('boosters', this)">Boosters</div>
+    </div>
+
+    <!-- Orders Tab -->
+    <div id="tab-orders">
+      <div class="filters">
+        <input type="text" id="search-orders" placeholder="Search name or order ID..." oninput="filterOrders()" />
+        <select id="filter-game" onchange="filterOrders()">
+          <option value="">All Games</option>
+          <option value="mlbb">MLBB</option>
+          <option value="codm">CODM</option>
+          <option value="valorant">Valorant</option>
+        </select>
+        <select id="filter-status" onchange="filterOrders()">
+          <option value="">All Status</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Order ID</th><th>Customer</th><th>Game</th><th>Ranks</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="orders-table"><tr><td colspan="7" class="empty">Loading orders...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Contacts Tab -->
+    <div id="tab-contacts" style="display:none;">
+      <div class="filters">
+        <input type="text" id="search-contacts" placeholder="Search name or email..." oninput="filterContacts()" />
+        <select id="filter-contact-status" onchange="filterContacts()">
+          <option value="">All Status</option>
+          <option value="Unread">Unread</option>
+          <option value="Read">Read</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Game</th><th>Subject</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="contacts-table"><tr><td colspan="7" class="empty">Loading messages...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Games Tab -->
+    <div id="tab-games" style="display:none;">
+      <button class="btn-add" onclick="openAddGameModal()">+ Add Game</button>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Game Name</th><th>Slug</th><th>Price Per Star</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="games-table"><tr><td colspan="5" class="empty">Loading games...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Boosters Tab -->
+    <div id="tab-boosters" style="display:none;">
+      <button class="btn-add" onclick="openAddBoosterModal()">+ Add Booster</button>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Games</th><th>Orders Done</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="boosters-table"><tr><td colspan="6" class="empty">Loading boosters...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Edit Order Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h3>Update Order Status</h3>
+    <p id="edit-order-id" style="color:#888; margin-bottom:1rem;"></p>
+    <label>Status</label>
+    <select id="edit-status">
+      <option value="Pending">Pending</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+    </select>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('edit-modal')">Cancel</button>
+      <button class="btn-save" onclick="saveOrderStatus()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Game Modal -->
+<div class="modal-overlay" id="game-modal">
+  <div class="modal">
+    <h3>Add Game</h3>
+    <label>Game Name</label>
+    <input type="text" id="game-name" placeholder="e.g. Mobile Legends" />
+    <label>Slug</label>
+    <input type="text" id="game-slug" placeholder="e.g. mlbb" />
+    <label>Price Per Star (PHP)</label>
+    <input type="number" id="game-price" placeholder="e.g. 25" />
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('game-modal')">Cancel</button>
+      <button class="btn-save" onclick="saveGame()">Add Game</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Booster Modal -->
+<div class="modal-overlay" id="booster-modal">
+  <div class="modal">
+    <h3>Add Booster</h3>
+    <label>Full Name</label>
+    <input type="text" id="booster-name" placeholder="e.g. Juan Dela Cruz" />
+    <label>Email</label>
+    <input type="email" id="booster-email" placeholder="e.g. juan@email.com" />
+    <label>Games (comma separated)</label>
+    <input type="text" id="booster-games" placeholder="e.g. MLBB, Valorant" />
+    <label>Orders Completed</label>
+    <input type="number" id="booster-orders" placeholder="e.g. 0" value="0" />
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('booster-modal')">Cancel</button>
+      <button class="btn-save" onclick="saveBooster()">Add Booster</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

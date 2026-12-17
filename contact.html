@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – NobleRank</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+      <link rel="icon" type="jpg" href="Images/favicon.jpg">
+
+</head>
+<body>
+
+  <!-- ── YOUR EXISTING NAV GOES HERE ── -->
+<div class="navbar">
+  <img src="Images/logo.svg" alt="NobleRank" height="40">
+  <button class="burger" onclick="toggleMenu()">&#9776;</button>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+  <!-- ══════════════════════════════════
+       CONTACT HERO
+  ══════════════════════════════════ -->
+  <section class="contact-hero">
+    <span class="section-tag">Get In Touch</span>
+    <h1>We're Here to Help</h1>
+    <p>Have questions about our services? Want to track your order? Reach out and we'll get back to you as soon as possible.</p>
+  </section>
+
+  <!-- ══════════════════════════════════
+       CONTACT CARDS + FORM
+  ══════════════════════════════════ -->
+  <section class="contact-main">
+
+    <!-- LEFT: Contact Info Cards -->
+    <div class="contact-info">
+      <span class="section-tag-light">Reach Us</span>
+      <h2>Contact Details</h2>
+      <p class="contact-info-sub">Pick whichever channel works best for you. We're active on all platforms.</p>
+
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📧</div>
+          <div>
+            <h3>Email</h3>
+            <p>support@noblerank.gg</p>
+            <span>We reply within 24 hours</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">💬</div>
+          <div>
+            <h3>Discord</h3>
+            <p>discord.gg/noblerank</p>
+            <span>Fastest response — usually under an hour</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📘</div>
+          <div>
+            <h3>Facebook</h3>
+            <p>fb.com/noblerank</p>
+            <span>DMs open daily</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📸</div>
+          <div>
+            <h3>Instagram</h3>
+            <p>@noblerank.gg</p>
+            <span>Updates, promos & announcements</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Inquiry Form -->
+    <div class="contact-form-wrap">
+      <span class="section-tag">Send a Message</span>
+      <h2>Inquiry Form</h2>
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="e.g. Mark Santos" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. mark@email.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="game">Game</label>
+        <select id="game">
+          <option value="" disabled selected>Select a game</option>
+          <option>Mobile Legends</option>
+          <option>Call of Duty Mobile</option>
+          <option>Roblox</option>
+          <option>CrossFire</option>
+          <option>Valorant</option>
+          <option>Other / General Inquiry</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="e.g. Question about pricing" />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message here..."></textarea>
+      </div>
+
+      <button class="btn contact-submit-btn" onclick="handleSubmit()">Send Message</button>
+      <p class="form-note">We typically respond within 24 hours. For urgent concerns, reach us on Discord.</p>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════
+       FAQ SECTION
+  ══════════════════════════════════ -->
+  <section class="faq-section">
+    <div class="faq-header">
+      <span class="section-tag">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to the most common questions we get.</p>
+    </div>
+
+    <div class="faq-grid">
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <span>Is my account safe during boosting?</span>
+          <div class="faq-chevron">▾</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes. All our boosters are vetted professionals who follow strict account safety protocols. We never share your credentials with third parties, and your account activity is handled discreetly.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <span>How long does boosting take?</span>
+          <div class="faq-chevron">▾</div>
+        </div>
+        <div class="faq-answer">
+          <p>Completion time depends on the game, your current rank, and your desired rank. Estimated times are shown on each service listing. Most orders are completed within 1–5 days.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <span>What payment methods do you accept?</span>
+          <div class="faq-chevron">▾</div>
+        </div>
+        <div class="faq-answer">
+          <p>We accept GCash, Maya, and bank transfer. Payment confirmation is submitted through the order form. Partial payments may be arranged — contact us to discuss.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <span>Can I track the progress of my order?</span>
+          <div class="faq-chevron">▾</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes. Once your order is confirmed, we will provide regular updates through your preferred contact channel — either Discord, Facebook, or email.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <span>What if I'm not satisfied with the service?</span>
+          <div class="faq-chevron">▾</div>
+        </div>
+        <div class="faq-answer">
+          <p>Your satisfaction is our priority. If there's an issue with your order, contact us immediately and we'll work to resolve it — including re-doing the boost if necessary.</p>
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-question">
+          <span>Do you offer account piloting services?</span>
+          <div class="faq-chevron">▾</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes. Account piloting (playing on your account) is available for all supported games. Check the Services page for specific game options and pricing.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">NobleRank</div>
+        <p>Professional game boosting services for Mobile Legends, CODM, &amp; Valorant.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">fb</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="Discord">dc</a>
+          <a href="#" aria-label="TikTok">tt</a>
+        </div>
+      </div>
+     <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Games</h4>
+        <a href="#">Mobile Legends</a>
+        <a href="#">Call of Duty Mobile</a>
+        <a href="#">Valorant</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>📧 support@noblerank.gg</p>
+        <p>💬 Discord: NobleRank</p>
+        <p>📍 Metro Manila, PH</p>
+      </div>
+    </div>
+   <div class="footer-bottom">
+  &copy; 2026 <span class="footer-highlight">NobleRank</span>. All rights reserved.
+</div>
+  </footer>
+
+
+<script src="script.js"></script>
+<script src="contact.js"></script>
+
+</body>
+</html>
